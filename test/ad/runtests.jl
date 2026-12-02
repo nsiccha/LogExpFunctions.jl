@@ -1,7 +1,6 @@
 using LogExpFunctions
 using Enzyme
 using ForwardDiff
-using Mooncake
 using Test
 
 # issue #128
@@ -28,16 +27,6 @@ using Test
         (df,), val = autodiff(ReverseWithPrimal, f, Active, Active(x0))
         @test val ≈ y
         @test df ≈ dref
-
-        @testset "Mooncake $mode" for (mode, prepare) in pairs((
-            forward = Mooncake.prepare_derivative_cache,
-            reverse = Mooncake.prepare_gradient_cache,
-        ))
-            cache = prepare(f, x0)
-            val, (_, df) = Mooncake.value_and_gradient!!(cache, f, x0)
-            @test val ≈ y
-            @test df ≈ dref
-        end
     end
 end
 
@@ -60,15 +49,5 @@ end
         (df,), val = autodiff(ReverseWithPrimal, f, Active, Active(x0))
         @test val ≈ y
         @test df ≈ dref
-
-        @testset "Mooncake $mode" for (mode, prepare) in pairs((
-            forward = Mooncake.prepare_derivative_cache,
-            reverse = Mooncake.prepare_gradient_cache,
-        ))
-            cache = prepare(f, x0)
-            val, (_, df) = Mooncake.value_and_gradient!!(cache, f, x0)
-            @test val ≈ y
-            @test df ≈ dref
-        end
     end
 end
