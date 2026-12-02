@@ -3,7 +3,7 @@
   "line": {
     "repo": "nsiccha/LogExpFunctions.jl",
     "ref": "dogfood",
-    "sha": "d1509b087bfff377c2fdb5b27a5ebb9f71b23c7f"
+    "sha": "e6105c2f6238776e6e78883deea2820479eb267b"
   },
   "upstream": {
     "repo": "JuliaStats/LogExpFunctions.jl",
@@ -32,9 +32,16 @@
             "original": [
               "d1509b087bfff377c2fdb5b27a5ebb9f71b23c7f"
             ]
+          },
+          {
+            "sha": "e6105c2f6238776e6e78883deea2820479eb267b",
+            "title": "Exercise the finite-tie AD repair on Julia 1.10 without Mooncake",
+            "original": [
+              "e6105c2f6238776e6e78883deea2820479eb267b"
+            ]
           }
         ],
-        "why_together": "One commit changes the primal expression and adds an automatic differentiation regression."
+        "why_together": "The original commit preserves the finite-tie primal and derivative contract. The follow-up retains its ForwardDiff and Enzyme regression coverage without Mooncake, and explicitly tests the local checkout on Julia 1.10."
       },
       "depends_on": [],
       "requires": [],
@@ -47,9 +54,20 @@
           ],
           "result": "passed",
           "detail": "63 of 63 AD checks passed, including 18 logaddexp assertions with Enzyme 0.13.221, ForwardDiff 1.5.0 and Mooncake 0.5.72. The two-input Enzyme reverse gradient at (1.3, 1.3) was (0.5, 0.5). All 349 additional comparisons with the original primal matched, including mixed float widths, infinities, NaNs and integer inputs."
+        },
+        {
+          "base": "f8d238c99d451aee64873ee2f84cbdaba2ff0773",
+          "julia": "1.10.12",
+          "bounds": "yes",
+          "tests": [
+            "test/ad/runtests.jl"
+          ],
+          "result": "passed",
+          "native_build": "Enzyme 640ddd66ff106dec161cee5cd4dc349790e10964, LLVM 15; declared and loaded library match",
+          "detail": "Exact line e6105c2f6238776e6e78883deea2820479eb267b: 35/35 AD checks passed (25 logsumexp and 10 logaddexp) with ForwardDiff 1.5.0 and Enzyme dogfood 0fe29203c2963e7279184c430ad69d7d0f0f71ea. No Mooncake dependency or tests in this environment. First run reached its 600-second budget while compiling Enzyme; the runner finished and preserved the cache, then stopped with exit 124 before tests. The unchanged acceptance command rerun passed with wrapper exit 0 in 40 seconds. Julia commit 0b148be. Hosted CI and other Julia versions were not run for this follow-up."
         }
       ]
     }
   ],
-  "prepared_at": "2026-11-20T09:22:51+00:00"
+  "prepared_at": "2026-12-02T15:07:22+00:00"
 }
