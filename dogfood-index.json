@@ -3,7 +3,7 @@
   "line": {
     "repo": "nsiccha/LogExpFunctions.jl",
     "ref": "dogfood",
-    "sha": "e6105c2f6238776e6e78883deea2820479eb267b"
+    "sha": "3ddd7343d1491b28b972ebfd30186b949e662c50"
   },
   "upstream": {
     "repo": "JuliaStats/LogExpFunctions.jl",
@@ -67,7 +67,49 @@
           "detail": "Exact line e6105c2f6238776e6e78883deea2820479eb267b: 35/35 AD checks passed (25 logsumexp and 10 logaddexp) with ForwardDiff 1.5.0 and Enzyme dogfood 0fe29203c2963e7279184c430ad69d7d0f0f71ea. No Mooncake dependency or tests in this environment. First run reached its 600-second budget while compiling Enzyme; the runner finished and preserved the cache, then stopped with exit 124 before tests. The unchanged acceptance command rerun passed with wrapper exit 0 in 40 seconds. Julia commit 0b148be. Hosted CI and other Julia versions were not run for this follow-up."
         }
       ]
+    },
+    {
+      "id": "logit-positive-subnormals",
+      "role": "fix",
+      "title": "logit overflows for small positive probabilities",
+      "summary": "Taking the reciprocal of a positive subnormal probability can overflow before the logarithm is evaluated. Compute the lower branch as log(x) - log1p(-x), keeping the atanh branch near one half and the existing endpoint and domain behavior.",
+      "repairs": [],
+      "upstream_refs": [
+        {
+          "url": "https://github.com/JuliaStats/LogExpFunctions.jl/pull/99",
+          "relation": "related"
+        }
+      ],
+      "fix": {
+        "branch": "dogfood",
+        "commits": [
+          {
+            "sha": "3ddd7343d1491b28b972ebfd30186b949e662c50",
+            "title": "Keep logit finite for positive subnormal inputs",
+            "original": [
+              "3ddd7343d1491b28b972ebfd30186b949e662c50"
+            ]
+          }
+        ],
+        "why_together": "The implementation and regressions preserve finite values, floating-point type, BigFloat precision, and ordinary derivatives."
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "f8d238c99d451aee64873ee2f84cbdaba2ff0773",
+          "julia": "1.10.12",
+          "bounds": "yes",
+          "tests": [
+            "test/basicfuns.jl",
+            "test/ad/runtests.jl"
+          ],
+          "result": "passed",
+          "native_build": "Enzyme 640ddd66ff106dec161cee5cd4dc349790e10964, LLVM 15; declared and loaded library match",
+          "detail": "Exact line 3ddd7343d1491b28b972ebfd30186b949e662c50: 9241 numerical assertions and 85 AD assertions passed. Includes 216 new finite-value, type, 2-ULP, boundary and BigFloat-precision checks, plus 50 ordinary logit derivative checks using ForwardDiff 1.5.0 and Enzyme dogfood 0fe29203c2963e7279184c430ad69d7d0f0f71ea. Julia commit 0b148be. The first custom harness run omitted ChainRulesCore and stopped in an existing test after the new numerical checks passed; the corrected harness rerun passed unchanged candidate source with wrapper exit 0 in 372 seconds. Full package QA, hosted CI and other Julia versions were not run."
+        }
+      ]
     }
   ],
-  "prepared_at": "2026-12-02T15:07:22+00:00"
+  "prepared_at": "2026-12-03T05:27:39+00:00"
 }
