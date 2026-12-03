@@ -3,6 +3,19 @@ using Enzyme
 using ForwardDiff
 using Test
 
+@testset "logit ordinary derivatives" begin
+    for T in (Float32, Float64), x in T[1e-8, 0.125, 0.25, 0.5, 0.875]
+        dref = inv(x * (one(x) - x))
+        @test ForwardDiff.derivative(logit, x) ≈ dref
+        df, val = autodiff(ForwardWithPrimal, logit, Duplicated(x, one(x)))
+        @test val ≈ logit(x)
+        @test df ≈ dref
+        (df,), val = autodiff(ReverseWithPrimal, logit, Active, Active(x))
+        @test val ≈ logit(x)
+        @test df ≈ dref
+    end
+end
+
 # issue #128
 @testset "logsumexp at ties" begin
     # `t` and `2t - 0.37` are exactly equal at `t = 0.37`

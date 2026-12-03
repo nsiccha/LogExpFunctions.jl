@@ -93,6 +93,8 @@ end
     end
 end
 
+include("logit_subnormals.jl")
+
 @testset "logcosh and logabssinh and logabstanh" begin
     for x in (randn(), randn(Float32))
         @test @inferred(logcosh(x)) isa typeof(x)

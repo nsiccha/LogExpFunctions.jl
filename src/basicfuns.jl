@@ -122,7 +122,9 @@ Its inverse is the [`logistic`](@ref) function.
 """
 function logit(x::Real)
     if 4 * x < 1
-        -log(inv(x) - 1)
+        # Taking the reciprocal first can overflow for positive subnormals.
+        # Keep the existing behavior outside the open probability interval.
+        x > 0 ? log(x) - log1p(-x) : -log(inv(x) - 1)
     else
         2 * atanh(2*x - 1)
     end
